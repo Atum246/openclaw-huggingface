@@ -13,10 +13,10 @@ export OPENCLAW_LLM_MODEL="${OPENCLAW_LLM_MODEL:-openrouter/google/gemma-4-31b-i
 # Configure OpenClaw if not configured
 if [ ! -f ~/.openclaw/config.json ]; then
     echo "⚙️  Configuring OpenClaw..."
-    openclaw config set gateway.mode local --silent
-    openclaw config set models.default "${OPENCLAW_LLM_MODEL}" --silent
+    openclaw config set gateway.mode local 2>/dev/null
+    openclaw config set models.default "${OPENCLAW_LLM_MODEL}" 2>/dev/null
     if [ -n "${OPENCLAW_LLM_API_KEY}" ]; then
-        openclaw config set models.apiKey "${OPENCLAW_LLM_API_KEY}" --silent
+        openclaw config set models.apiKey "${OPENCLAW_LLM_API_KEY}" 2>/dev/null
     fi
     echo "✅ Configuration complete"
 fi
